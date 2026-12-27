@@ -36,7 +36,7 @@
   "scripts": {
     "lint": "eslint .",
     "build": "rollup -c",
-    "test": "npm run lint && npm run build && c8 --exclude dist --exclude test -r text -r html -r lcov mocha",
+    "test": "npm run lint && npm run build && c8 --exclude dist --exclude test -r text -r html -r lcov node --test test/dist.js test/test.mjs",
     "prepublishOnly": "npm run lint && npm run build"
   },
   "devDependencies": {
@@ -45,7 +45,6 @@
     "eslint": "^8.55.0",
     "eslint-config-standard": "^17.1.0",
     "markdown-it": "^13.0.2",
-    "mocha": "^10.2.0",
     "rollup": "^4.6.1"
   }
 }

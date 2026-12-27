@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 
 function fixLF (str) {
   return str.length ? str + '\n' : str

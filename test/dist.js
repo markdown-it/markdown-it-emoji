@@ -2,6 +2,7 @@
 
 const markdownit = require('markdown-it')
 const assert = require('assert')
+const { describe, it } = require('node:test')
 
 describe('dist', () => {
   it('UMD full', () => {

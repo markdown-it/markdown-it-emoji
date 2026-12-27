@@ -2,6 +2,7 @@ import markdownit from 'markdown-it'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import { generateTests } from './helpers.mjs'
 
 import { bare as emoji_bare, light as emoji_light, full as emoji_full } from '../index.mjs'
