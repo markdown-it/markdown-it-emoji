@@ -1,8 +1,8 @@
 import markdownit from 'markdown-it'
-import generate from 'markdown-it-testgen'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert'
+import { generateTests } from './helpers.mjs'
 
 import { bare as emoji_bare, light as emoji_light, full as emoji_full } from '../index.mjs'
 
@@ -13,9 +13,9 @@ import emojies_defs_light from '../lib/data/light.mjs'
 
 describe('markdown-it-emoji', function () {
   let md = markdownit().use(emoji_full)
-  generate(fileURLToPath(new URL('fixtures/default', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/default', import.meta.url)), md)
 
-  generate(fileURLToPath(new URL('fixtures/full.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/full.txt', import.meta.url)), md)
 
   md = markdownit().use(emoji_full, {
     defs: {
@@ -27,20 +27,20 @@ describe('markdown-it-emoji', function () {
       one: ':uno'
     }
   })
-  generate(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), md)
 
   md = markdownit().use(emoji_full, { enabled: ['smile', 'grin'] })
-  generate(fileURLToPath(new URL('fixtures/whitelist.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/whitelist.txt', import.meta.url)), md)
 
   md = markdownit({ linkify: true }).use(emoji_full)
-  generate(fileURLToPath(new URL('fixtures/autolinks.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/autolinks.txt', import.meta.url)), md)
 })
 
 describe('markdown-it-emoji-light', function () {
   let md = markdownit().use(emoji_light)
-  generate(fileURLToPath(new URL('fixtures/default', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/default', import.meta.url)), md)
 
-  generate(fileURLToPath(new URL('fixtures/light.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/light.txt', import.meta.url)), md)
 
   md = markdownit().use(emoji_light, {
     defs: {
@@ -52,18 +52,18 @@ describe('markdown-it-emoji-light', function () {
       one: ':uno'
     }
   })
-  generate(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), md)
 
   md = markdownit().use(emoji_light, { enabled: ['smile', 'grin'] })
-  generate(fileURLToPath(new URL('fixtures/whitelist.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/whitelist.txt', import.meta.url)), md)
 
   md = markdownit({ linkify: true }).use(emoji_full)
-  generate(fileURLToPath(new URL('fixtures/autolinks.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/autolinks.txt', import.meta.url)), md)
 })
 
 describe('markdown-it-emoji-bare', function () {
   let md = markdownit().use(emoji_bare)
-  generate(fileURLToPath(new URL('fixtures/bare.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/bare.txt', import.meta.url)), md)
 
   md = markdownit().use(emoji_bare, {
     defs: {
@@ -75,7 +75,7 @@ describe('markdown-it-emoji-bare', function () {
       one: ':uno'
     }
   })
-  generate(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), { header: true }, md)
+  generateTests(fileURLToPath(new URL('fixtures/options.txt', import.meta.url)), md)
 })
 
 describe('integrity', function () {
