@@ -1,8 +1,9 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import { createRequire } from 'node:module'
 
+const require = createRequire(import.meta.url)
 const markdownit = require('markdown-it')
-const assert = require('assert')
-const { describe, it } = require('node:test')
 
 describe('dist', () => {
   it('UMD full', () => {
