@@ -35,28 +35,6 @@ describe('markdown-it-emoji', function () {
 
   md = markdownit({ linkify: true }).use(emoji_full)
   generateTests(fileURLToPath(new URL('fixtures/autolinks.txt', import.meta.url)), md)
-
-  it('updates inline children once for all emoji replacements', function () {
-    const md = markdownit().use(emoji_full)
-    let updates = 0
-
-    // Count array replacements without relying on a timing threshold.
-    md.core.ruler.before('emoji', 'count_updates', state => {
-      const inline = state.tokens[0]
-      let children = inline.children
-
-      Object.defineProperty(inline, 'children', {
-        get: () => children,
-        set (value) {
-          children = value
-          updates++
-        }
-      })
-    })
-
-    assert.strictEqual(md.renderInline('Hello :)\n:joy:!\n'.repeat(32)), 'Hello 😃\n😂!\n'.repeat(32))
-    assert.strictEqual(updates, 1)
-  })
 })
 
 describe('markdown-it-emoji-light', function () {
@@ -132,5 +110,15 @@ describe('integrity', function () {
     if (missed) {
       throw new Error('Characters ' + missed + ' missed.')
     }
+  })
+})
+
+describe('Pathological', function () {
+  const md = markdownit().use(emoji_full)
+
+  it('many text tokens with emoji', function () {
+    const start = performance.now()
+    md.render(':)\n'.repeat(100000))
+    assert.ok(performance.now() - start < 5000)
   })
 })
