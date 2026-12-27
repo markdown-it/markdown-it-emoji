@@ -1,3 +1,9 @@
+3.1.1 / 2026-12-27
+------------------
+
+- Security: fixed quadratic processing time for emoji and shortcuts across text tokens.
+
+
 3.1.0 / 2026-07-22
 ------------------
 
